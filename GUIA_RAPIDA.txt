@@ -1,0 +1,207 @@
+GUÍA RÁPIDA - PROYECTO RESTAURANTE_APP SEMANA 9
+================================================
+
+🎯 OBJETIVO
+Crear un sistema de gestión de restaurante que demuestre el uso práctico de 
+estructuras de datos: LIST, TUPLE, DICT y SET.
+
+📁 ESTRUCTURA
+restaurante_app/
+├── modelos/
+│   ├── __init__.py
+│   ├── producto.py       # Clase Producto
+│   └── usuario.py        # Clase Usuario
+├── servicios/
+│   ├── __init__.py
+│   └── restaurante.py    # Clase Restaurante (servicio)
+├── main.py               # Interfaz interactiva
+├── persistencia_json.py  # Guardado/carga de datos
+└── README.md             # Documentación
+
+🚀 EJECUCIÓN
+1. cd Semana9\restaurante_app
+2. python main.py
+
+📋 MENÚ DEL SISTEMA
+1. Registrar producto      - Agregar nuevo producto
+2. Buscar producto         - Buscar por código
+3. Actualizar producto     - Modificar datos
+4. Eliminar producto       - Remover producto
+5. Listar productos        - Ver todos los productos
+6. Registrar usuario       - Agregar nuevo usuario
+7. Listar usuarios         - Ver todos los usuarios
+8. Mostrar categorías      - Ver categorías únicas (SET)
+9. Salir                   - Terminar programa
+10. Guardar datos en JSON  - Persistir en archivos
+11. Cargar datos JSON      - Recuperar datos guardados
+
+🔧 ESTRUCTURAS DE DATOS IMPLEMENTADAS
+
+LIST (Lista)
+-----------
+Uso: Almacenar colecciones dinámicas
+Dónde: En clase Restaurante
+- self.productos: list[Producto] = []
+- self.usuarios: list[Usuario] = []
+Operaciones: append(), pop(), búsqueda, iteración
+
+TUPLE (Tupla)
+-------------
+Uso: Información estable del menú
+Dónde: En clase Restaurante
+- self.opciones_menu: tuple = ("Registrar", "Buscar", ...)
+Características: No se puede modificar, garantiza integridad
+
+DICT (Diccionario)
+------------------
+Uso: Mapeo de opciones y serialización
+Dónde: 
+1. En obtener_mapeo_opciones() - clave: número → valor: descripción
+2. En métodos to_dict() - serialización a JSON
+Operaciones: mapear opciones, convertir a JSON
+
+SET (Conjunto)
+--------------
+Uso: Obtener valores únicos sin duplicados
+Dónde: En obtener_categorias_unicas()
+Operación: {producto.categoria for producto in self.productos}
+Resultado: Conjunto automáticamente sin duplicados
+
+✅ VALIDACIONES IMPLEMENTADAS
+- Códigos de producto únicos
+- Identificaciones de usuario únicas
+- Precios > 0
+- Correos válidos (contienen @)
+- Datos no vacíos
+- Confirmación antes de eliminar
+
+📊 CARACTERÍSTICAS ESPECIALES
+✓ Persistencia en JSON (guardar/cargar datos)
+✓ Carga automática de datos previos
+✓ Anotaciones de tipos en todo el código
+✓ Manejo completo de excepciones
+✓ Menú interactivo funcional
+✓ Arquitectura modular (MVC)
+✓ Documentación en docstrings
+
+🧪 PRUEBAS REALIZADAS
+✓ Listar productos
+✓ Registrar nuevo producto
+✓ Prevención de duplicados
+✓ Mostrar categorías únicas
+✓ Registrar usuario
+✓ Listar usuarios
+✓ Guardar/cargar JSON
+✓ Salida correcta
+
+💡 EJEMPLOS DE USO
+
+Registrar Producto:
+   Código: P001
+   Nombre: Maito de Pescado
+   Categoría: Plato Fuerte
+   Precio: 12.50
+
+Registrar Usuario:
+   Identificación: 1099456789
+   Nombre: Juan Pablo Martínez
+   Correo: juan.martinez@email.com
+
+Mostrar Categorías (usando SET):
+   1. Bebida
+   2. Entrada
+   3. Plato Fuerte
+   4. Postre
+
+📁 ARCHIVOS JSON GENERADOS (en carpeta datos/)
+
+productos.json:
+[
+  {
+    "codigo": "P001",
+    "nombre": "Maito de Pescado",
+    "categoria": "Plato Fuerte",
+    "precio": 12.5
+  }
+]
+
+usuarios.json:
+[
+  {
+    "identificacion": "1099456789",
+    "nombre": "Juan Pablo Martínez",
+    "correo": "juan.martinez@email.com"
+  }
+]
+
+🎓 CONCEPTOS DEMOSTRADOS
+
+1. MODULARIDAD
+   - Separación de responsabilidades
+   - Modelos, servicios, interfaz
+
+2. ESTRUCTURAS DE DATOS
+   - Cada estructura con propósito real
+   - No solo sintaxis, sino funcionalidad
+
+3. VALIDACIÓN
+   - Control de entrada
+   - Prevención de duplicados
+   - Manejo de errores
+
+4. PERSISTENCIA
+   - Guardado en JSON
+   - Serialización de objetos
+   - Carga automática
+
+5. INTERFAZ
+   - Menú interactivo
+   - Mensajes claros
+   - Confirmaciones importantes
+
+🌟 CARACTERÍSTICAS DESTACADAS
+
+1. El menú usa TUPLE para garantizar opciones estables
+2. Las opciones se mapean con DICT para navegación clara
+3. Las categorías se obtienen con SET para eliminar duplicados
+4. Los datos se persisten usando DICT en JSON
+5. Validación de duplicados usando "any" con generators
+
+🔍 PRINCIPALES MÉTODOS
+
+Restaurante.registrar_producto()    → Agrega a lista
+Restaurante.buscar_producto()       → Busca en lista
+Restaurante.actualizar_producto()   → Modifica en lista
+Restaurante.eliminar_producto()     → Remueve de lista
+Restaurante.obtener_categorias_unicas() → Retorna SET
+
+PersistenciaJSON.guardar_todo()     → Guarda en JSON
+PersistenciaJSON.cargar_todo()      → Carga desde JSON
+
+📌 NOTAS IMPORTANTES
+
+- El programa carga automáticamente datos previos al iniciar
+- Los datos se guardan en la carpeta "datos/"
+- El sistema no usa base de datos, solo JSON
+- Todo el código tiene anotaciones de tipos
+- Docstrings explican cada función/clase
+- El código sigue PEP 8 y convenciones Python
+
+✨ EXTRAS IMPLEMENTADOS
+
+- Persistencia en JSON (no requerida)
+- Carga automática de datos previos (no requerida)
+- Módulo separado para persistencia (no requerido)
+- 11 opciones de menú (9 requeridas + 2 JSON)
+
+📞 PARA EJECUTAR NUEVAMENTE
+
+$ python main.py
+
+Seleccione opción: 5  (Ver productos)
+Seleccione opción: 1  (Registrar producto)
+Seleccione opción: 8  (Ver categorías)
+Seleccione opción: 10 (Guardar en JSON)
+Seleccione opción: 9  (Salir)
+
+🎉 PROYECTO COMPLETADO Y LISTO PARA ENTREGAR

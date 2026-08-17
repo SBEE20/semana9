@@ -1,0 +1,32 @@
+[
+  {
+    "codigo": "P001",
+    "nombre": "Maito de Pescado",
+    "categoria": "Plato Fuerte",
+    "precio": 12.5
+  },
+  {
+    "codigo": "P002",
+    "nombre": "Chontacuro Asado",
+    "categoria": "Entrada",
+    "precio": 4.0
+  },
+  {
+    "codigo": "P003",
+    "nombre": "Guayusa Helada",
+    "categoria": "Bebida",
+    "precio": 1.5
+  },
+  {
+    "codigo": "P004",
+    "nombre": "Tiramisú",
+    "categoria": "Postre",
+    "precio": 3.5
+  },
+  {
+    "codigo": "2930239",
+    "nombre": "telefono",
+    "categoria": "entrada",
+    "precio": 123.0
+  }
+]
